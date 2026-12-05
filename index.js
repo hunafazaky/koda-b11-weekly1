@@ -5,40 +5,8 @@ const rl = readline.createInterface({
   output: process.stdout,
 });
 
-let cartItems = [];
-let historyItems = [];
-
-const mainMenu = async function (firstTime = true) {
-  const option = [
-    { Menu: "Ordering Menu" },
-    { Menu: "Your Current Plates" },
-    { Menu: "Transaction History" },
-  ];
-
-  console.log("┌────────────────────────────────────────┐");
-  console.log("│ Main Menu".padEnd(40, " "), "│");
-  console.log("└────────────────────────────────────────┘");
-  console.table(option);
-  console.log("X = Exit");
-  if (!firstTime) console.error("Please enter a valid number code.");
-  const selected = await rl.question(`Select (0 - ${option.length - 1}): `);
-  switch (selected) {
-    case "0":
-      return await order();
-    case "1":
-      return await cart();
-    case "2":
-      return await transactionHistory();
-    case "x":
-    case "X":
-      return await exit();
-    default:
-      return await mainMenu(false);
-  }
-};
-
-const order = async function (firstTime = true) {
-  const option = {
+const pizzaHut = {
+  menu: {
     Saltzza: [
       { name: "Saltzza Personal", price: 62000 },
       { name: "Saltzza Regular", price: 132000 },
@@ -139,127 +107,216 @@ const order = async function (firstTime = true) {
       { name: "Paket Meeting 2", price: 590910 },
       { name: "Paket Resign", price: 681819 },
     ],
-  };
+  },
+  userCart: [],
+  userTransaction: [],
+  mainMenu: async function (firstTime = true) {
+    // option
+    const option = ["Order Food & Drinks", "Your Cart", "Transaction History"];
 
-  console.log("┌────────────────────────────────────────┐");
-  console.log("│ Menu & Promo".padEnd(40, " "), "│");
-  console.log("└────────────────────────────────────────┘");
-  console.table(Object.keys(option));
-  console.log("X = Exit, Z = Go Back to Main Menu");
-  if (!firstTime) console.error("Please enter a valid number code.");
-  const selected = await rl.question(
-    `Select (0 - ${Object.keys(option).length - 1}): `,
-  );
-
-  if (selected.toLowerCase() === "x") return await exit();
-  if (selected.toLowerCase() === "z") return await mainMenu(true);
-
-  await validator({ selected, limit: Object.keys(option).length - 1 }, order);
-
-  const orderDetail = async function (firstTime = true, menuType) {
-    console.table(option[menuType]);
+    // Header
     console.log("┌────────────────────────────────────────┐");
-    console.log(`│ ${menuType.padEnd(38, " ")} │`);
+    console.log("│ Main Menu".padEnd(40, " "), "│");
     console.log("└────────────────────────────────────────┘");
-    console.table(option[menuType]);
-    console.log("X = Exit, Z = Go Back to Main Menu");
+
+    // Table Content
+    console.table(option);
+    console.log("X = Exit");
+
+    // Selection
     if (!firstTime) console.error("Please enter a valid number code.");
-    const selected = await rl.question(
-      `Select (0 - ${option[menuType].length - 1}): `,
+    const selected = await rl.question(`Select (0 - ${option.length - 1}): `);
+
+    // Decision
+    switch (selected) {
+      case "0":
+        return await this.order(true);
+      case "1":
+        return await this.cart(true);
+      case "2":
+        return await this.transactionHistory(true);
+      case "x":
+      case "X":
+        return await this.exit();
+      default:
+        return await this.mainMenu(false);
+    }
+  },
+  order: async function (firstTime = true) {
+    // Header
+    console.log("┌────────────────────────────────────────┐");
+    console.log("│ Menu & Promo".padEnd(40, " "), "│");
+    console.log("└────────────────────────────────────────┘");
+
+    // Table Content
+    console.table(Object.keys(this.menu));
+    if (this.userCart.length > 0) {
+      console.log("X = Exit, Z = Go Back to Main Menu, C = Go to Cart");
+    } else {
+      console.log("X = Exit, Z = Go Back to Main Menu");
+    }
+
+    // Selection
+    if (!firstTime) console.error("Please enter a valid number code.");
+    const limit = Object.keys(this.menu).length - 1;
+    const selected = await rl.question(`Select (0 - ${limit}): `);
+
+    if (this.userCart.length > 0 && selected.toLowerCase() === "c")
+      return await this.cart(true);
+
+    // Exit
+    if (selected.toLowerCase() === "x") return await this.exit();
+    if (selected.toLowerCase() === "z") return await this.mainMenu(true);
+
+    // Validation
+    await this.validator({ limit, selected }, this.order.bind(this));
+
+    // Execution
+    const selectedMenuType = Object.keys(this.menu)[Number(selected)];
+    return await this.orderDetail(true, selectedMenuType);
+  },
+  orderDetail: async function (firstTime = true, selectedMenuType) {
+    // Header
+    console.log("┌────────────────────────────────────────┐");
+    console.log(`│ ${selectedMenuType.padEnd(38, " ")} │`);
+    console.log("└────────────────────────────────────────┘");
+
+    // Table Content
+    console.table(this.menu[selectedMenuType]);
+    console.log("X = Exit, Z = Go Back to Main Menu");
+
+    // Selection
+    if (!firstTime) console.error("Please enter a valid number code.");
+    const limit = this.menu[selectedMenuType].length - 1;
+    const selected = await rl.question(`Select (0 - ${limit}): `);
+
+    // Exit
+    if (selected.toLowerCase() === "x") return await this.exit();
+    if (selected.toLowerCase() === "z") return await this.mainMenu(true);
+
+    // Validation
+    await this.validator(
+      { limit, selected, selectedMenuType },
+      this.orderDetail.bind(this),
     );
 
-    if (selected.toLowerCase() === "x") return await exit();
-    if (selected.toLowerCase() === "z") return await mainMenu(true);
-
-    await validator(
-      { selected, limit: option[menuType].length - 1, param: menuType },
-      orderDetail,
-    );
-
-    await cartItems.push(option[menuType][Number(selected)]);
+    // Exec
+    const selectedMenu = this.menu[selectedMenuType][Number(selected)];
+    await this.userCart.push(selectedMenu);
+    console.log();
     console.log("┌────────────────────────────────────────┐");
     console.log("│ Your add new items to the cart.        │");
     console.log("└────────────────────────────────────────┘");
-    return await order(true);
-  };
+    return await this.order(true);
+  },
+  cart: async function (firstTime = true) {
+    // Header
+    console.log("┌────────────────────────────────────────┐");
+    console.log("│ Cart Items".padEnd(40, " "), "│");
+    console.log("└────────────────────────────────────────┘");
 
-  return await orderDetail(true, Object.keys(option)[Number(selected)]);
-};
+    // table Content
+    if (this.userCart.length > 0) {
+      console.table(this.userCart);
+      console.log("X = Exit, Z = Go Back to Main Menu, Y = Checkout");
+    } else {
+      console.log("┌────────────────────────────────────────┐");
+      console.log("│              No Order Yet              │");
+      console.log("└────────────────────────────────────────┘");
+      console.log("X = Exit, Z = Go Back to Main Menu");
+    }
 
-const cart = async function (firstTime = true) {
-  console.log("┌────────────────────────────────────────┐");
-  console.log("│ Cart Items".padEnd(40, " "), "│");
-  console.log("└────────────────────────────────────────┘");
-  if (cartItems.length > 0) {
-    console.table(cartItems);
-    console.log("X = Exit, Z = Go Back to Main Menu, Y = Checkout");
-  } else {
-    console.warn("No Order Yet");
+    // Selection
+    if (!firstTime) console.error("Please enter a valid number code.");
+    const selected = await rl.question(`Select: `);
+
+    // Decision
+    switch (selected) {
+      case "y":
+      case "Y":
+        if (this.userCart.length > 0) {
+          this.userTransaction.push({
+            time: new Date(),
+            items: this.userCart,
+            total: this.userCart.reduce((accumulator, currentValue) => {
+              return (accumulator += currentValue.price);
+            }, 0),
+          });
+          this.cart = [];
+        }
+        console.log();
+        console.log("┌────────────────────────────────────────┐");
+        console.log("│ Transaction Success.                   │");
+        console.log("└────────────────────────────────────────┘");
+        return await this.mainMenu(true);
+      case "x":
+      case "X":
+        return await this.exit();
+      case "z":
+      case "Z":
+        return await this.mainMenu(true);
+      default:
+        return await this.cart(false);
+    }
+  },
+  transactionHistory: async function (firstTime = true) {
+    // header
+    console.log("┌────────────────────────────────────────┐");
+    console.log("│ Transaction History".padEnd(40, " "), "│");
+    console.log("└────────────────────────────────────────┘");
+
+    // table Content
+    if (this.userTransaction.length > 0) {
+      this.userTransaction.forEach((item, index) => {
+        const d = String(item.time.getDate()).padStart(2, "0");
+        const m = String(item.time.getMonth() + 1).padStart(2, "0");
+        const y = item.time.getFullYear();
+        const mm = String(item.time.getMinutes()).padStart(2, "0");
+        const ss = String(item.time.getSeconds()).padStart(2, "0");
+        const ms = String(item.time.getMilliseconds()).padStart(2, "0");
+        console.table(`Transaction ${index + 1}:`);
+        console.table(item.items);
+        console.log(`Transaction Time: ${d}/${m}/${y} ${mm}:${ss}:${ms}`);
+        console.log(`Total: Rp${item.total},-`);
+        console.log("──────────────────────────────────────────");
+      });
+    } else {
+      console.log("┌────────────────────────────────────────┐");
+      console.log("│           No Transaction Yet           │");
+      console.log("└────────────────────────────────────────┘");
+    }
+
     console.log("X = Exit, Z = Go Back to Main Menu");
-  }
+    // Selection
+    if (!firstTime) console.error("Please enter a valid number code.");
+    const selected = await rl.question(`Select: `);
 
-  if (!firstTime) console.error("Please enter a valid number code.");
-  const selected = await rl.question(`Select: `);
-  switch (selected) {
-    case "y":
-    case "Y":
-      if (cartItems.length > 0) {
-        historyItems.push({
-          transactionTime: new Date(),
-          transactionItem: cartItems,
-          totalPrice: cartItems.reduce((accumulator, currentValue) => {
-            accumulator += currentValue.price;
-          }, 0),
-        });
-        cart = [];
-      }
-      return await mainMenu(true);
-    case "x":
-    case "X":
-      return await exit();
-    case "z":
-    case "Z":
-      return await mainMenu();
-    default:
-      return await cart(false);
-  }
-};
-
-const transactionHistory = async function (firstTime = true) {
-  console.log("┌────────────────────────────────────────┐");
-  console.log("│ Transaction History".padEnd(40, " "), "│");
-  console.log("└────────────────────────────────────────┘");
-  console.table(historyItems);
-
-  console.log("X = Exit, Z = Go Back to Main Menu");
-  if (!firstTime) console.error("Please enter a valid number code.");
-  const selected = await rl.question(`Select: `);
-  switch (selected) {
-    case "x":
-    case "X":
-      return await exit();
-    case "z":
-    case "Z":
-      return await mainMenu();
-    default:
-      return await transactionHistory(false);
-  }
-};
-
-const validator = async function (data, callback) {
-  if (data.selected.trim() === "") await callback(false, data.param);
-  if (isNaN(Number(data.selected))) await callback(false, data.param);
-  if (Number(data.selected) < 0 || Number(data.selected) > data.limit) {
-    await callback(false, data.param);
-  }
-};
-
-const exit = async function () {
-  return await rl.close();
+    // Decision
+    switch (selected) {
+      case "x":
+      case "X":
+        return await this.exit();
+      case "z":
+      case "Z":
+        return await this.mainMenu(true);
+      default:
+        return await this.transactionHistory(false);
+    }
+  },
+  validator: async function (data, callback) {
+    if (data.selected.trim() === "") await callback(false, data.param);
+    if (isNaN(Number(data.selected))) await callback(false, data.param);
+    if (Number(data.selected) < 0 || Number(data.selected) > data.limit) {
+      await callback(false, data.param);
+    }
+  },
+  exit: async function () {
+    return await rl.close();
+  },
 };
 
 try {
-  await mainMenu(true);
+  await pizzaHut.mainMenu(true);
 } catch (error) {
   console.log(error);
 } finally {
