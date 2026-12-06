@@ -326,7 +326,28 @@ const app = {
           });
           this.userCart = [];
           this.displayHeader("Transaction Success!", 31);
-          return await this.mainMenu(true);
+          console.log();
+
+          let wrongInput = false;
+          do {
+            if (wrongInput === true) {
+              console.log();
+              console.error("Please enter a valid code.");
+            }
+
+            const toTheCart = await rl.question(
+              `Do you want to see your transaction history? (y/n) : `,
+            );
+            switch (toTheCart.toLowerCase().trim()) {
+              case "y":
+                return await this.transactionHistory(true);
+              case "n":
+                return await this.mainMenu(true);
+              default:
+                wrongInput = true;
+                break;
+            }
+          } while (wrongInput);
         } else {
           return await this.cart(false);
         }
@@ -352,6 +373,7 @@ const app = {
         console.log(`Total Price      : Rp${item.total},-`);
         console.log(`Transaction Time : ${item.time}`);
         console.log("────────────────────────────────────────────────────");
+        console.log();        
       });
     } else {
       console.log();
@@ -403,7 +425,7 @@ try {
   app.menu = foodMenu;
   await app.mainMenu(true);
 } catch (error) {
-  console.log(error);
+  console.error(error);
 } finally {
   rl.close();
 }
