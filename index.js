@@ -108,7 +108,7 @@ const foodMenu = {
   ],
 };
 
-const pizzaHut = {
+const app = {
   menu: {},
   userCart: [],
   userTransaction: [],
@@ -400,8 +400,8 @@ const pizzaHut = {
 };
 
 try {
-  pizzaHut.menu = foodMenu;
-  await pizzaHut.mainMenu(true);
+  app.menu = foodMenu;
+  await app.mainMenu(true);
 } catch (error) {
   console.log(error);
 } finally {
