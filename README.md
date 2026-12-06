@@ -12,6 +12,12 @@ Aplikasi ini menggunakan JavaScript dengan Built-in Functions/Methods/Objects, s
 
 ## Cara Penggunaan
 
+Pastikan Anda sudah menginstall [Node.js](https://nodejs.org/en) di sistem Anda. Setelah itu, buka terminal dan gunakan kode berikut untuk masuk ke dalam aplikasi CLI.
+
+```sh
+node index
+```
+
 ### Melihat katalog dan memesan makanan
 
 User dapat memilih opsi [1] di daftar menu utama untuk melihat katalog makanan dan minuman yang disediakan PizzaHut. User juga mampu memesan item dengan jumlah yang berbeda-beda, serta menentukan apakah ingin langsung melakukan pembayaran atau memilih menu lainnya. Jika menu yang dipilih sudah pernah dipilih sebelumnya, sistem akan secara otomatis menambah jumlah keduanya.
