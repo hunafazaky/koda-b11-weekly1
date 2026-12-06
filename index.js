@@ -148,7 +148,7 @@ const app = {
       case "3":
         return await this.transactionHistory(true);
       case "4":
-        return await this.exit();
+        return this.exit();
       default:
         return await this.mainMenu(false);
     }
@@ -159,7 +159,7 @@ const app = {
 
     // Table Content
     const formattedMenu = {};
-    Object.keys(this.menu).map((item, index) => {
+    Object.keys(this.menu).forEach((item, index) => {
       formattedMenu[index + 1] = item;
       return;
     });
@@ -181,7 +181,7 @@ const app = {
       return await this.cart(true);
 
     // Exit
-    if (selected.toLowerCase().trim() === "x") return await this.exit();
+    if (selected.toLowerCase().trim() === "x") return this.exit();
     if (selected.toLowerCase().trim() === "z") return await this.mainMenu(true);
 
     // Validation
@@ -203,7 +203,7 @@ const app = {
 
     // Table Content
     const formattedMenu = {};
-    this.menu[selectedMenuType].map((item, index) => {
+    this.menu[selectedMenuType].forEach((item, index) => {
       formattedMenu[index + 1] = item;
       return;
     });
@@ -217,7 +217,7 @@ const app = {
     const selected = await rl.question(`Do you want to order something? : `);
 
     // Exit
-    if (selected.toLowerCase().trim() === "x") return await this.exit();
+    if (selected.toLowerCase().trim() === "x") return this.exit();
     if (selected.toLowerCase().trim() === "z") return await this.mainMenu(true);
 
     // Validation
@@ -226,8 +226,8 @@ const app = {
       this.orderDetail.bind(this),
     );
 
+    // Exec
     if (success) {
-      // Exec
       let wrongNumber = null;
       let amount = 0;
       do {
@@ -284,6 +284,7 @@ const app = {
     console.log("Shopping Cart");
     console.log("─────────────");
 
+    // Formatting Data
     const changeCartFormat = function (items) {
       return items.map((item) => {
         return {
@@ -294,7 +295,7 @@ const app = {
       });
     };
 
-    // table Content
+    // Table Content
     if (this.userCart.length > 0) {
       const displayCart = changeCartFormat(this.userCart);
       console.table(displayCart);
@@ -352,7 +353,7 @@ const app = {
           return await this.cart(false);
         }
       case "x":
-        return await this.exit();
+        return this.exit();
       case "z":
         return await this.mainMenu(true);
       default:
@@ -391,7 +392,7 @@ const app = {
     // Decision
     switch (selected.toLowerCase().trim()) {
       case "x":
-        return await this.exit();
+        return this.exit();
       case "z":
         return await this.mainMenu(true);
       default:
@@ -414,10 +415,10 @@ const app = {
     }
     return true;
   },
-  exit: async function () {
+  exit: function () {
     this.userCart = [];
     this.userTransaction = [];
-    return await rl.close();
+    return rl.close(); 
   },
 };
 
