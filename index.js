@@ -228,7 +228,7 @@ const app = {
 
     // Exec
     if (success) {
-      let wrongNumber = null;
+      let wrongNumber = false;
       let amount = 0;
       do {
         if (wrongNumber === true) {
@@ -248,7 +248,10 @@ const app = {
         (element) => element.name === item.name,
       );
       if (indexOfExistedMenu === -1) {
-        this.userCart.push({ name: item.name, amount, price: item.price });
+        this.userCart = [
+          ...this.userCart,
+          { name: item.name, amount, price: item.price },
+        ];
       } else {
         this.userCart[indexOfExistedMenu].amount += amount;
       }
@@ -374,7 +377,7 @@ const app = {
         console.log(`Total Price      : Rp${item.total},-`);
         console.log(`Transaction Time : ${item.time}`);
         console.log("────────────────────────────────────────────────────");
-        console.log();        
+        console.log();
       });
     } else {
       console.log();
@@ -418,7 +421,7 @@ const app = {
   exit: function () {
     this.userCart = [];
     this.userTransaction = [];
-    return rl.close(); 
+    return rl.close();
   },
 };
 
