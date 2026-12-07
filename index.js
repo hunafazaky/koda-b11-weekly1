@@ -185,17 +185,17 @@ const app = {
     if (selected.toLowerCase().trim() === "z") return await this.mainMenu(true);
 
     // Validation
-    const success = await this.validator(
+    return this.validator(
       { limit, selected: selected.trim() },
       this.order.bind(this),
-    );
-
-    if (success) {
-      // Execution
-      const selectedMenuType = formattedMenu[Number(selected.trim())];
-      return await this.orderDetail(true, selectedMenuType);
-    }
-    return;
+    ).then((success) => {
+      if (success) {
+        // Execution
+        const selectedMenuType = formattedMenu[Number(selected.trim())];
+        return this.orderDetail(true, selectedMenuType);
+      }
+      return;
+    });
   },
   orderDetail: async function (firstTime = true, selectedMenuType) {
     // Header
@@ -288,15 +288,20 @@ const app = {
     console.log("─────────────");
 
     // Formatting Data
-    const changeCartFormat = function (items) {
-      return items.map((item) => {
-        return {
+    function changeCartFormat(items) {
+      let i = 0;
+      const result = [];
+      while (i < items.length) {
+        const item = items[i];
+        result.push({
           "Item Name": `${item.name} (x${item.amount})`,
           Price: item.price,
           "Sub Total": item.price * item.amount,
-        };
-      });
-    };
+        });
+        i++;
+      }
+      return result;
+    }
 
     // Table Content
     if (this.userCart.length > 0) {
@@ -325,7 +330,7 @@ const app = {
             time: new Date().toLocaleString("id-ID"),
             items: completedItems,
             total: completedItems.reduce((accumulator, currentValue) => {
-              return (accumulator += currentValue["Sub Total"]);
+              return accumulator + currentValue["Sub Total"];
             }, 0),
           });
           this.userCart = [];
@@ -371,14 +376,16 @@ const app = {
 
     // table Content
     if (this.userTransaction.length > 0) {
-      this.userTransaction.forEach((item, index) => {
-        console.log(`Transaction ${index + 1}:`);
+      for (let i = 0; i < this.userTransaction.length; i++) {
+        const item = this.userTransaction[i];
+
+        console.log(`Transaction ${i + 1}:`);
         console.table(item.items);
         console.log(`Total Price      : Rp${item.total},-`);
         console.log(`Transaction Time : ${item.time}`);
         console.log("────────────────────────────────────────────────────");
         console.log();
-      });
+      }
     } else {
       console.log();
       console.log("  - No Transaction Yet -");
@@ -403,20 +410,20 @@ const app = {
     }
   },
   validator: async function (data, callback) {
-    if (data.selected === "") {
-      await callback(false, data.param);
+    const { selected, limit, param } = data;
+    const numCode = Number(selected);
+    if (selected === "") {
+      await callback(false, param);
       return false;
-    } else if (!Number.isInteger(Number(data.selected))) {
-      await callback(false, data.param);
+    } else if (!Number.isInteger(numCode)) {
+      await callback(false, param);
       return false;
-    } else if (
-      Number(data.selected) < 1 ||
-      Number(data.selected) > data.limit
-    ) {
-      await callback(false, data.param);
+    } else if (numCode < 1 || numCode > limit) {
+      await callback(false, param);
       return false;
+    } else {
+      return true;
     }
-    return true;
   },
   exit: function () {
     this.userCart = [];
