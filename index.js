@@ -5,7 +5,7 @@ const rl = readline.createInterface({
   output: process.stdout,
 });
 
-const foodMenu = {
+const pizzaHutMenu = {
   Saltzza: [
     { name: "Saltzza Personal", price: 62000 },
     { name: "Saltzza Regular", price: 132000 },
@@ -435,7 +435,7 @@ const app = {
 };
 
 try {
-  app.menu = foodMenu;
+  app.menu = pizzaHutMenu;
   await app.mainMenu(true);
 } catch (error) {
   console.error(error);
