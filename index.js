@@ -142,15 +142,15 @@ const app = {
     // Decision
     switch (selected.toLowerCase().trim()) {
       case "1":
-        return await this.order(true);
+        return this.order(true);
       case "2":
-        return await this.cart(true);
+        return this.cart(true);
       case "3":
-        return await this.transactionHistory(true);
+        return this.history(true);
       case "4":
         return this.exit();
       default:
-        return await this.mainMenu(false);
+        return this.mainMenu(false);
     }
   },
   order: async function (firstTime = true) {
@@ -178,11 +178,11 @@ const app = {
     const selected = await rl.question(`What menu would you like to see? : `);
 
     if (this.userCart.length > 0 && selected.toLowerCase().trim() === "c")
-      return await this.cart(true);
+      return this.cart(true);
 
     // Exit
     if (selected.toLowerCase().trim() === "x") return this.exit();
-    if (selected.toLowerCase().trim() === "z") return await this.mainMenu(true);
+    if (selected.toLowerCase().trim() === "z") return this.mainMenu(true);
 
     // Validation
     return this.validator(
@@ -218,7 +218,7 @@ const app = {
 
     // Exit
     if (selected.toLowerCase().trim() === "x") return this.exit();
-    if (selected.toLowerCase().trim() === "z") return await this.mainMenu(true);
+    if (selected.toLowerCase().trim() === "z") return this.mainMenu(true);
 
     // Validation
     const success = await this.validator(
@@ -270,9 +270,9 @@ const app = {
         );
         switch (toTheCart.toLowerCase().trim()) {
           case "y":
-            return await this.order(true);
+            return this.order(true);
           case "n":
-            return await this.cart(true);
+            return this.cart(true);
           default:
             wrongInput = true;
             break;
@@ -349,26 +349,26 @@ const app = {
             );
             switch (toTheCart.toLowerCase().trim()) {
               case "y":
-                return await this.transactionHistory(true);
+                return this.history(true);
               case "n":
-                return await this.mainMenu(true);
+                return this.mainMenu(true);
               default:
                 wrongInput = true;
                 break;
             }
           } while (wrongInput);
         } else {
-          return await this.cart(false);
+          return this.cart(false);
         }
       case "x":
         return this.exit();
       case "z":
-        return await this.mainMenu(true);
+        return this.mainMenu(true);
       default:
-        return await this.cart(false);
+        return this.cart(false);
     }
   },
-  transactionHistory: async function (firstTime = true) {
+  history: async function (firstTime = true) {
     // header
     console.log();
     console.log("Transaction History");
@@ -404,28 +404,30 @@ const app = {
       case "x":
         return this.exit();
       case "z":
-        return await this.mainMenu(true);
+        return this.mainMenu(true);
       default:
-        return await this.transactionHistory(false);
+        return this.history(false);
     }
   },
-  validator: async function (data, callback) {
-    const { selected, limit, param } = data;
-    const numCode = Number(selected);
-    if (selected === "") {
-      await callback(false, param);
-      return false;
-    } else if (!Number.isInteger(numCode)) {
-      await callback(false, param);
-      return false;
-    } else if (numCode < 1 || numCode > limit) {
-      await callback(false, param);
-      return false;
-    } else {
-      return true;
-    }
+  validator: function (data, callback) {
+    return new Promise( async (resolve) => {
+      const { selected, limit, param } = data;
+      const numCode = Number(selected);
+      if (!Number.isInteger(numCode)) {
+        await callback(false, param);
+        resolve(false);
+      } else if (numCode < 1 || numCode > limit) {
+        await callback(false, param);
+        resolve(false);
+      } else {
+        resolve(true);
+      }
+    })
   },
   exit: function () {
+    setTimeout(() => {
+      this.displayHeader("The app will be closed. See you next time~", 42);
+    }, 100);
     this.userCart = [];
     this.userTransaction = [];
     return rl.close();
