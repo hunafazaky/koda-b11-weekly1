@@ -1,4 +1,5 @@
 import readline from "node:readline/promises";
+import { data as pizza } from "./store/data.js"
 
 const rl = readline.createInterface({
   input: process.stdin,
@@ -333,10 +334,6 @@ const app = {
 };
 
 try {
-  const res = await fetch(
-    "https://raw.githubusercontent.com/hunafazaky/koda-b11-weekly1/refs/heads/main/data.json",
-  );
-  const pizza = await res.json();
   app.menu = pizza;
   await app.mainMenu(true);
 } catch (error) {
