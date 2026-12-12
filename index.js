@@ -1,5 +1,6 @@
 import readline from "node:readline/promises";
 import { data as pizza } from "./store/data.js";
+import { displayHeader } from "./utils/display.js";
 
 const rl = readline.createInterface({
   input: process.stdin,
@@ -10,13 +11,6 @@ const app = {
   menu: {},
   userCart: [],
   userTransaction: [],
-  displayHeader(title, len) {
-    // Header
-    console.log();
-    console.log(`┌─${"".padEnd(len, "─")}─┐`);
-    console.log(`│ ${title.padEnd(len, " ")} │`);
-    console.log(`└─${"".padEnd(len, "─")}─┘`);
-  },
   async mainMenu(firstTime = true) {
     // option
     const option = {
@@ -27,7 +21,7 @@ const app = {
     };
 
     // Header
-    this.displayHeader("Main Menu", 31);
+    displayHeader("Main Menu", 31);
 
     // Table Content
     console.table(option);
@@ -55,7 +49,7 @@ const app = {
   },
   async order(firstTime = true) {
     // Header
-    this.displayHeader("Browse Menu & Order", 24);
+    displayHeader("Browse Menu & Order", 24);
 
     // Table Content
     const formattedMenu = {};
@@ -106,7 +100,7 @@ const app = {
   },
   async orderDetail(firstTime = true, selectedMenuType) {
     // Header
-    this.displayHeader(selectedMenuType, 24);
+    displayHeader(selectedMenuType, 24);
 
     // Table Content
     const formattedMenu = {};
@@ -170,7 +164,7 @@ const app = {
       } else {
         this.userCart[indexOfExistedMenu].amount += amount;
       }
-      this.displayHeader("Shopping Cart Updated!", 24);
+      displayHeader("Shopping Cart Updated!", 24);
       console.log();
 
       let wrongInput = false;
@@ -251,7 +245,7 @@ const app = {
             }, 0),
           });
           this.userCart = [];
-          this.displayHeader("Transaction Success!", 31);
+          displayHeader("Transaction Success!", 31);
           console.log();
 
           let wrongInput = false;
@@ -346,7 +340,7 @@ const app = {
   },
   exit() {
     setTimeout(() => {
-      this.displayHeader("The app will be closed. See you next time~", 42);
+      displayHeader("The app will be closed. See you next time~", 42);
     }, 100);
     this.userCart = [];
     this.userTransaction = [];
