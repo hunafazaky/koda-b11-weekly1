@@ -1,0 +1,35 @@
+{
+  "name": "koda-b11-weekly",
+  "version": "1.0.0",
+  "description": "CLI App to order Pizza Hut items",
+  "keywords": [
+    "node",
+    "cli",
+    "pos"
+  ],
+  "homepage": "https://github.com/hunafazaky/koda-b11-weekly1#readme",
+  "bugs": {
+    "url": "https://github.com/hunafazaky/koda-b11-weekly1/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hunafazaky/koda-b11-weekly1.git"
+  },
+  "license": "ISC",
+  "author": "hunafazaky",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index",
+    "lint": "npx eslint .",
+    "lint:fix": "npx eslint . --fix"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@eslint/json": "^2.1.2",
+    "@eslint/markdown": "^7.5.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "prettier": "3.10.2"
+  }
+}
