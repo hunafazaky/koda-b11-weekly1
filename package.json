@@ -22,7 +22,8 @@
   "scripts": {
     "start": "node index",
     "lint": "npx eslint .",
-    "lint:fix": "npx eslint . --fix"
+    "lint:fix": "npx eslint . --fix",
+    "format": "npx prettier . --write"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
