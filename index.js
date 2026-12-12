@@ -1,11 +1,7 @@
-import readline from "node:readline/promises";
 import { data as pizza } from "./store/data.js";
 import { displayHeader } from "./utils/display.js";
+import { question, exit } from "./utils/readline.js";
 
-const rl = readline.createInterface({
-  input: process.stdin,
-  output: process.stdout,
-});
 
 const app = {
   menu: {},
@@ -31,7 +27,7 @@ const app = {
     if (!firstTime) {
       console.error("Please enter a valid number code.");
     }
-    const selected = await rl.question(`What would you like to do today? : `);
+    const selected = await question(`What would you like to do today? : `);
 
     // Decision
     switch (selected.toLowerCase().trim()) {
@@ -71,7 +67,7 @@ const app = {
       console.error("Please enter a valid number code.");
     }
     const limit = Object.keys(formattedMenu).length;
-    const selected = await rl.question(`What menu would you like to see? : `);
+    const selected = await question(`What menu would you like to see? : `);
 
     if (this.userCart.length > 0 && selected.toLowerCase().trim() === "c") {
       return this.cart(true);
@@ -117,7 +113,7 @@ const app = {
       console.error("Please enter a valid number code.");
     }
     const limit = Object.keys(formattedMenu).length;
-    const selected = await rl.question(`Do you want to order something? : `);
+    const selected = await question(`Do you want to order something? : `);
 
     // Exit
     if (selected.toLowerCase().trim() === "x") {
@@ -143,7 +139,7 @@ const app = {
           console.error("Please enter a valid number.");
         }
         amount = Number(
-          await rl.question(`Please enter the number of portions : `),
+          await question(`Please enter the number of portions : `),
         );
         if (!isNaN(amount) && Number.isInteger(amount) && amount > 0) {
           wrongNumber = false;
@@ -174,7 +170,7 @@ const app = {
           console.error("Please enter a valid code.");
         }
 
-        const toTheCart = await rl.question(
+        const toTheCart = await question(
           `Do you want to order more items? (y/n) : `,
         );
         switch (toTheCart.toLowerCase().trim()) {
@@ -230,7 +226,7 @@ const app = {
     if (!firstTime) {
       console.error("Please enter a valid number code.");
     }
-    const selected = await rl.question(`Select: `);
+    const selected = await question(`Select: `);
 
     // Decision
     switch (selected.toLowerCase().trim()) {
@@ -255,7 +251,7 @@ const app = {
               console.error("Please enter a valid code.");
             }
 
-            const toTheCart = await rl.question(
+            const toTheCart = await question(
               `Do you want to see your transaction history? (y/n) : `,
             );
             switch (toTheCart.toLowerCase().trim()) {
@@ -311,7 +307,7 @@ const app = {
     if (!firstTime) {
       console.error("Please enter a valid number code.");
     }
-    const selected = await rl.question(`Select: `);
+    const selected = await question(`Select: `);
 
     // Decision
     switch (selected.toLowerCase().trim()) {
@@ -339,12 +335,9 @@ const app = {
     });
   },
   exit() {
-    setTimeout(() => {
-      displayHeader("The app will be closed. See you next time~", 42);
-    }, 100);
     this.userCart = [];
     this.userTransaction = [];
-    return rl.close();
+    return exit();
   },
 };
 
@@ -354,5 +347,5 @@ try {
 } catch (error) {
   console.error(error);
 } finally {
-  rl.close();
+  // rl.close();
 }
