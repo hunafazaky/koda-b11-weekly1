@@ -1,4 +1,4 @@
-import { data as pizza } from "./store/data.js";
+import { menu as pizza } from "./store/data.js";
 import { displayHeader } from "./utils/display.js";
 import { question, exit } from "./utils/readline.js";
 
