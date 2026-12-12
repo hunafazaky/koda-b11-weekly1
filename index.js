@@ -9,14 +9,14 @@ const app = {
   menu: {},
   userCart: [],
   userTransaction: [],
-  displayHeader: function (title, len) {
+  displayHeader (title, len) {
     // Header
     console.log();
     console.log(`┌─${"".padEnd(len, "─")}─┐`);
     console.log(`│ ${title.padEnd(len, " ")} │`);
     console.log(`└─${"".padEnd(len, "─")}─┘`);
   },
-  mainMenu: async function (firstTime = true) {
+  async mainMenu (firstTime = true) {
     // option
     const option = {
       1: "Browse Menu & Order",
@@ -33,7 +33,7 @@ const app = {
     console.log();
 
     // Selection
-    if (!firstTime) console.error("Please enter a valid number code.");
+    if (!firstTime) {console.error("Please enter a valid number code.");}
     const selected = await rl.question(`What would you like to do today? : `);
 
     // Decision
@@ -50,7 +50,7 @@ const app = {
         return this.mainMenu(false);
     }
   },
-  order: async function (firstTime = true) {
+  async order (firstTime = true) {
     // Header
     this.displayHeader("Browse Menu & Order", 24);
 
@@ -70,16 +70,16 @@ const app = {
     }
 
     // Selection
-    if (!firstTime) console.error("Please enter a valid number code.");
+    if (!firstTime) {console.error("Please enter a valid number code.");}
     const limit = Object.keys(formattedMenu).length;
     const selected = await rl.question(`What menu would you like to see? : `);
 
     if (this.userCart.length > 0 && selected.toLowerCase().trim() === "c")
-      return this.cart(true);
+      {return this.cart(true);}
 
     // Exit
-    if (selected.toLowerCase().trim() === "x") return this.exit();
-    if (selected.toLowerCase().trim() === "z") return this.mainMenu(true);
+    if (selected.toLowerCase().trim() === "x") {return this.exit();}
+    if (selected.toLowerCase().trim() === "z") {return this.mainMenu(true);}
 
     // Validation
     return this.validator(
@@ -94,7 +94,7 @@ const app = {
       return;
     });
   },
-  orderDetail: async function (firstTime = true, selectedMenuType) {
+  async orderDetail (firstTime = true, selectedMenuType) {
     // Header
     this.displayHeader(selectedMenuType, 24);
 
@@ -109,13 +109,13 @@ const app = {
     console.log();
 
     // Selection
-    if (!firstTime) console.error("Please enter a valid number code.");
+    if (!firstTime) {console.error("Please enter a valid number code.");}
     const limit = Object.keys(formattedMenu).length;
     const selected = await rl.question(`Do you want to order something? : `);
 
     // Exit
-    if (selected.toLowerCase().trim() === "x") return this.exit();
-    if (selected.toLowerCase().trim() === "z") return this.mainMenu(true);
+    if (selected.toLowerCase().trim() === "x") {return this.exit();}
+    if (selected.toLowerCase().trim() === "z") {return this.mainMenu(true);}
 
     // Validation
     const success = await this.validator(
@@ -126,7 +126,7 @@ const app = {
     // Exec
     if (success) {
       let wrongNumber = false;
-      let amount = 0;
+      let amount;
       do {
         if (wrongNumber === true) {
           console.log();
@@ -136,8 +136,8 @@ const app = {
           await rl.question(`Please enter the number of portions : `),
         );
         if (!isNaN(amount) && Number.isInteger(amount) && amount > 0)
-          wrongNumber = false;
-        else wrongNumber = true;
+          {wrongNumber = false;}
+        else {wrongNumber = true;}
       } while (wrongNumber);
 
       const item = formattedMenu[Number(selected.trim())];
@@ -178,7 +178,7 @@ const app = {
     }
     return;
   },
-  cart: async function (firstTime = true) {
+  async cart (firstTime = true) {
     // Header
     console.log();
     console.log("Shopping Cart");
@@ -215,7 +215,7 @@ const app = {
     }
 
     // Selection
-    if (!firstTime) console.error("Please enter a valid number code.");
+    if (!firstTime) {console.error("Please enter a valid number code.");}
     const selected = await rl.question(`Select: `);
 
     // Decision
@@ -257,6 +257,7 @@ const app = {
         } else {
           return this.cart(false);
         }
+        break;
       case "x":
         return this.exit();
       case "z":
@@ -265,7 +266,7 @@ const app = {
         return this.cart(false);
     }
   },
-  history: async function (firstTime = true) {
+  async history (firstTime = true) {
     // header
     console.log();
     console.log("Transaction History");
@@ -293,7 +294,7 @@ const app = {
     console.log();
 
     // Selection
-    if (!firstTime) console.error("Please enter a valid number code.");
+    if (!firstTime) {console.error("Please enter a valid number code.");}
     const selected = await rl.question(`Select: `);
 
     // Decision
@@ -306,22 +307,22 @@ const app = {
         return this.history(false);
     }
   },
-  validator: function (data, callback) {
-    return new Promise( async (resolve) => {
+  async validator (data, callback) {
+    return new Promise((resolve) => {
       const { selected, limit, param } = data;
       const numCode = Number(selected);
       if (!Number.isInteger(numCode)) {
-        await callback(false, param);
+        callback(false, param);
         resolve(false);
       } else if (numCode < 1 || numCode > limit) {
-        await callback(false, param);
+        callback(false, param);
         resolve(false);
       } else {
         resolve(true);
       }
     })
   },
-  exit: function () {
+  exit () {
     setTimeout(() => {
       this.displayHeader("The app will be closed. See you next time~", 42);
     }, 100);
@@ -332,8 +333,10 @@ const app = {
 };
 
 try {
-  const res = await fetch("https://raw.githubusercontent.com/hunafazaky/koda-b11-weekly1/refs/heads/main/data.json")
-  const pizza = await res.json()
+  const res = await fetch(
+    "https://raw.githubusercontent.com/hunafazaky/koda-b11-weekly1/refs/heads/main/data.json",
+  );
+  const pizza = await res.json();
   app.menu = pizza;
   await app.mainMenu(true);
 } catch (error) {
