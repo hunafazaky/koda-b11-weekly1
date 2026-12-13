@@ -1,4 +1,4 @@
-import { displayHeader } from "../utils/display";
+import { displayHeader } from "../utils/display.js";
 import { question, exit } from "../utils/readline.js";
 import { main } from "./main.js";
 import { order } from "./order.js";
@@ -45,7 +45,7 @@ export const category = async function (firstTime = true) {
   }
 
   // Validation
-  return validator({ limit, selected: selected.trim() }, category()).then(
+  return validator({ limit, selected: selected.trim() }, category).then(
     (success) => {
       if (success) {
         // Execution

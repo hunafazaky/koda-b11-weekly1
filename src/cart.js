@@ -1,8 +1,8 @@
-import { displayHeader } from "../utils/display";
-import { question, exit } from "../utils/readline";
-import { itemCart, itemHistory, clearItemCart } from "../store/data";
-import { history } from "./history";
-import { main } from "./main";
+import { displayHeader } from "../utils/display.js";
+import { question, exit } from "../utils/readline.js";
+import { itemCart, itemHistory, clearItemCart } from "../store/data.js";
+import { history } from "./history.js";
+import { main } from "./main.js";
 
 export const cart = async function (firstTime = true) {
   // Header

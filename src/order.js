@@ -1,10 +1,10 @@
-import { displayHeader } from "../utils/display";
-import { question, exit } from "../utils/readline";
-import { menu } from "../store/data";
+import { displayHeader } from "../utils/display.js";
+import { question, exit } from "../utils/readline.js";
+import { menu } from "../store/data.js";
 import { main } from "./main.js";
 import { cart } from "./cart.js";
 import { validator } from "../utils/validator.js";
-import { itemCart, setItemCart } from "../store/data";
+import { itemCart, setItemCart } from "../store/data.js";
 import { category } from "./category.js";
 
 export const order = async function (firstTime = true, selectedMenuType) {
@@ -39,7 +39,7 @@ export const order = async function (firstTime = true, selectedMenuType) {
   // Validation
   const success = await validator(
     { limit, selected: selected.trim(), param: selectedMenuType },
-    order(),
+    order,
   );
 
   // Exec

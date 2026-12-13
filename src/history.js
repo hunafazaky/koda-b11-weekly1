@@ -1,6 +1,6 @@
-import { question, exit } from "../utils/readline";
-import { itemHistory } from "../store/data";
-import { main } from "./main";
+import { question, exit } from "../utils/readline.js";
+import { itemHistory } from "../store/data.js";
+import { main } from "./main.js";
 
 export const history = async function (firstTime = true) {
   // header
