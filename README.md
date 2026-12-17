@@ -34,6 +34,20 @@ User dapat melihat transaksi apa saja yang pernah dilakukan dengan menekan opsi 
 
 User dapat keluar dari sistem dengan menekan opsi 4. Seluruh riwayat transaksi dan keranjang belanja akan secara otomatis terhapus.
 
+## Algoritma
+
+1. Pengguna memasuki aplikasi.
+2. Pengguna memilih aksi dari opsi yang diberikan.
+3. Jika pengguna memasukkan angka 1 di menu awal, maka pengguna akan berpindah ke daftar kategori.
+4. Jika pengguna memasukkan angka yang tertera di daftar kategori, maka pengguna akan berpindah ke daftar menu makanan/minuman
+5. Jika pengguna memasukkan angka yang tertera di daftar menu makanan/minuman, pengguna dapat memasukkan angka jumlah porsi yang dipesan.
+6. Pengguna dapat memilih lanjut memesan atau pindah ke menu awal.
+7. Jika pengguna memasukkan angka 2 di menu awal, maka pengguna akan berpindah ke keranjang belanja.
+8. Pengguna dapat melakukan checkout di keranjang belanja.
+9. Pengguna dapat memilih lanjut ke halaman histori transaksi atau pindah ke menu awal.
+10. Jika pengguna memasukkan angka 3 di menu awal, maka pengguna akan berpindah ke halaman histori transaksi.
+11. Jika pengguna memasukkan angka 4 di menu awal, maka pengguna akan keluar dari aplikasi.
+
 ## Flowchart
 
 ```mermaid
