@@ -41,50 +41,65 @@ User dapat keluar dari sistem dengan menekan opsi 4. Seluruh riwayat transaksi d
 flowchart TB
 
 start@{ shape: circle }
-displayMenu@{ label: main menu in **index.js** }
-input@{ shape: lean-r, label: selected }
-toMainMenu@{ shape: diam, label: selected == 1 }
-toCart@{ shape: diam, label: selected == 2 }
-toHistory@{ shape: diam, label: selected == 3 }
-toExit@{ shape: diam, label: selected == 4 }
-main@{ label: method **main** }
-order@{ label: function to order }
-cart@{ label: method **cart** }
-history@{ label: method **history** }
-exit@{ label: method **exit** }
 stop@{ shape: dbl-circ }
 
-start ---> displayMenu ---> input ---> toMainMenu
-toMainMenu -- true  --> main
-toMainMenu -- false --> toCart
-toCart     -- true  --> cart
-toCart     -- false --> toHistory
-toHistory  -- true  --> history
-toHistory  -- false --> toExit
-toExit     -- true  --> exit ---> stop
-toExit     -- false --> displayMenu
+%% process
+category@{ shape: rect, label: Display the category list }
+cart@{ shape: rect, label: Display the cart items menu }
+history@{ shape: rect, label: Display the transaction history menu }
+checkout@{ shape: rect, label: Checkout the menu }
 
-inputCategory@{ shape: lean-r, label: menuCategory }
-verification1@{ label: method **validator**}
-verification2@{ label: method **validator**}
-isRealCategory@{ shape: diam, label: menuCategory == true }
 
-main ---> inputCategory ---> verification1 ---> isRealCategory
-isRealCategory -- true  --> order
-isRealCategory -- false --> inputCategory
+%% input
+inputMenu@{ shape: lean-r, label: Select the menu }
+inputCategory@{ shape: lean-r, label: Select the Category }
+inputOrder@{ shape: lean-r, label: Select the item to order }
+inputOrderAmount@{ shape: lean-r, label: Input the amount of portion }
 
-inputMenu@{ shape: lean-r, label: items }
-isRealItems@{ shape: diam, label: items == true}
-inputAmount@{ shape: lean-r, label: amount }
-isRealAmount@{ shape: lean-r, label: amount > 0 }
 
-order ---> inputMenu ---> verification2 ---> isRealItems
-isRealItems -- true  --> inputAmount
-isRealItems -- false --> inputMenu
-inputAmount ---> isRealAmount
-isRealAmount -- true  --> cart
-isRealAmount -- false  --> inputAmount
+%% condition
+toCategory@{ shape: diam, label: Input == 1}
+toCart@{ shape: diam, label: Input == 2}
+toHistory@{ shape: diam, label: Input == 3}
+toExit@{ shape: diam, label: Input == 4}
+validateCategory@{ shape: diam, label: Validate the user input }
+validateItem@{ shape: diam, label: Validate the user input }
+validateItemAmount@{ shape: diam, label: Validate the user input }
+validateToCart@{ shape: diam, label: To the cart? }
+validateToHistory@{ shape: diam, label: To the history? }
 
-cart ---> inputCheckout ---> history ---> displayMenu
+
+
+
+start ---> menu ---> inputMenu ---> toCategory
+toCategory -- true --> category
+toCategory -- false --> toCart
+toCart -- true --> cart
+toCart -- false --> toHistory
+toHistory -- true --> history
+toHistory -- false --> toExit
+toExit -- true --> stop
+toExit -- false --> inputMenu
+
+category ---> inputCategory ---> validateCategory
+validateCategory -- true --> inputOrder
+validateCategory -- false --> inputCategory
+
+inputOrder ---> validateItem
+validateItem -- true --> inputOrderAmount
+validateItem -- false --> inputOrder
+
+inputOrderAmount ---> validateItemAmount
+validateItemAmount -- true --> validateToCart
+validateItemAmount -- false --> inputOrderAmount
+
+validateToCart -- true --> cart
+validateToCart -- false --> category
+
+cart ---> checkout ---> validateToHistory
+validateToHistory -- true --> history
+validateToHistory -- false --> inputMenu
+
+history ---> menu
 
 ```
